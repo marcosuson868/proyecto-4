@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CriaGatos</title>
+
+    <style>
+
+        body{
+        font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgb(248, 255, 152);
+            padding:20px;
+        }
+
+        .game-container{
+            background-color: rgb(34, 248, 184);
+            padding:50px;
+            border-radius: 15px;
+            box-shadow: 10px 10px 10px rgb(0, 0, 0);
+            text-align: center;
+            margin-bottom: 20px;
+            width: 350px;  
+        }
+      
+        .mine-button{
+          background-color: rgb(255, 255, 255);
+            border: 2px rgb(0, 0, 0) dotted;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 15px;
+            cursor:cell;
+            transition: transform 0.1s;
+           
+        }
+
+        .mine-button:hover{
+             transform: scale(1.05);
+           }
+
+        .mine-button:active{
+            transform:scale(0.9)
+        }
+
+        .stats{
+           
+        }
+
+        .progress-bar{
+             background-color: grey;
+            border: 1px black solid;
+            border-radius: 10px;
+            align-items: center;
+            width:200px;
+            height: 30px;
+            margin: auto;
+            overflow: hidden;
+           
+        }
+
+        .progress-fill{
+            background-color: rgb(251, 213, 0);
+            width:0%;
+            height:100%
+        }
+
+        .descripcion{
+            font-size: 0.6rem;
+        }
+
+      
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Gatos en Escucha</h1>
+        <button class="mine-button" onclick="criarGato()">
+            <strong>Criar Gato</strong>
+        </button>
+        <div class="stats">
+            <p>Gato: <span id="gatitos">0</span> / <span id="maxStore">100</span></p>
+            <div class="progress-bar">
+                <div id="progressfill" class ="progress-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+    
+    </div>
+
+    <div class="game-container">
+        <h3>Mejoras De Vida</h3>
+        <div class="upgrades">
+            <div class="upgrade">
+                <h5>Almacén</h5>
+                <p>Nivel: <span id="nivelAlmacen">0</span> </p>
+                <p class="descripcion">Cada refugio suma 100 espacios mas</p>
+                <button class="botonmejora" onclick="compraAlm()"> <strong>Construye refugio</strong>
+                </button>
+            </div>
+            <div class="upgrade">
+                <h5>Gatos</h5>
+                <p>Nivel: <span id="nivelMinero">0</span> </p>
+                <p class="descripcion">Cada gato suma 1 mas a la familia</p>
+                <button class="botonmejora" onclick="compraMin()"> <strong>acoger gato</strong> </button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    
+   
+    <script>
+
+        //VARIABLES GENERALES
+        //Andres, lo entiendo todo
+        let gatosnuevos= 0
+        let almacen_inicial = 100
+        let progreso_barra = 0
+
+        //VARIABLES ALMACEN
+        let niverlAlm = 0
+        let costeBaseAlm = 20
+        let costeAlm = costeBaseAlm
+        let maxStorage = almacen_inicial
+
+
+        //VARIABLES TRABAJADORES
+        
+       
+        
+        function criarGato(){
+
+            if(gatosnuevos < maxStorage)
+            {
+            gatosnuevos = gatosnuevos + 1
+            progreso_barra = gatosnuevos/maxStorage * 100
+            }
+            update()
+          }
+
+        function update()
+        {
+         document.getElementById("gatitos").innerText = gatosnuevos
+         document.getElementById("maxStore").innerText = maxStorage
+         document.getElementById("nivelAlmacen").innerText = nivelAlm
+         document.getElementById("progressfill").style.width = progreso_barra + "%"
+        }
+
+                function compraAlm()
+        {
+            if(gatosnuevos > costeAlm)
+            {
+                nivelAlm++
+                gatosnuevos -= costeAlm
+                costeAlm = nivelAlm*costeBaseAlm
+                maxStorage = (nivelAlm+1) * 100
+                update()
+            }
+        }
+
+    </script>
+    
+</body>
+</html>
